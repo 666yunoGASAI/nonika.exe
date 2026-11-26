@@ -1,0 +1,344 @@
+/* ── nonika's pink pixel cat (desktop pet) ── */
+.wcat-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 40px; /* she lives on top of the taskbar */
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wcat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.wcat[data-mode='held'],
+.wcat[data-mode='thrown'],
+.wcat[data-mode='drop'] {
+  z-index: 2;
+}
+
+.wcat__sprite {
+  position: relative;
+  background: url(/images/cat/pixelcat.png) no-repeat 0 0;
+  image-rendering: pixelated;
+  transform-origin: 50% 55%;
+}
+.wcat[data-mode='held'] .wcat__sprite {
+  transform-origin: 50% 8%; /* swings from the scruff */
+}
+
+/* soft pixel shadow on the floor */
+.wcat__shadow {
+  position: absolute;
+  left: 22%;
+  right: 20%;
+  bottom: 0;
+  height: 6px;
+  background: rgba(20, 4, 40, 0.35);
+  clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+  transition: opacity 0.2s;
+}
+.wcat[data-mode='held'] .wcat__shadow,
+.wcat[data-mode='thrown'] .wcat__shadow,
+.wcat[data-mode='drop'] .wcat__shadow {
+  opacity: 0;
+}
+
+/* the clickable part follows her silhouette, so she doesn't block much */
+.wcat__hit {
+  position: absolute;
+  left: 14%;
+  right: 12%;
+  top: 4%;
+  bottom: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.wcat__hit:focus-visible {
+  outline: 2px dashed var(--os-pink, #ff8fc8);
+  outline-offset: 2px;
+}
+.wcat[data-mode='sleep'] .wcat__hit {
+  top: 52%;
+}
+.wcat[data-mode='ouch'] .wcat__hit {
+  top: 62%;
+}
+.wcat[data-mode='walk'] .wcat__hit {
+  top: 14%;
+  left: 4%;
+  right: 4%;
+}
+.wcat[data-mode='held'] .wcat__hit {
+  cursor: grabbing;
+  left: 22%;
+  right: 22%;
+}
+
+/* zzz while she naps */
+.wcat__z {
+  position: absolute;
+  right: 6%;
+  top: 30%;
+  display: none;
+  font-family: var(--f-os);
+  color: #fff;
+  text-shadow:
+    1px 0 0 #3d2196,
+    -1px 0 0 #3d2196,
+    0 1px 0 #3d2196,
+    0 -1px 0 #3d2196;
+  pointer-events: none;
+}
+.wcat[data-mode='sleep'] .wcat__z {
+  display: block;
+}
+.wcat__z i {
+  position: absolute;
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0;
+  animation: wcat-z 3s steps(6) infinite;
+}
+.wcat__z i:nth-child(2) {
+  font-size: 16px;
+  animation-delay: 1s;
+}
+.wcat__z i:nth-child(3) {
+  font-size: 20px;
+  animation-delay: 2s;
+}
+@keyframes wcat-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -34px);
+  }
+}
+
+/* speech bubble, NSO style */
+.wcat__say {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 4px);
+  translate: -50% 0;
+  padding: 3px 10px 4px;
+  font-family: var(--f-os);
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--os-ink, #4932c9);
+  white-space: nowrap;
+  background: #fff;
+  border: 2px solid var(--os-ink, #4932c9);
+  box-shadow: 3px 3px 0 rgba(80, 20, 255, 0.25);
+  pointer-events: none;
+  animation: wcat-say 0.25s steps(3) both;
+}
+.wcat__say::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 8px;
+  height: 8px;
+  margin: -3px 0 0 -4px;
+  background: #fff;
+  border-right: 2px solid var(--os-ink, #4932c9);
+  border-bottom: 2px solid var(--os-ink, #4932c9);
+  rotate: 45deg;
+}
+.wcat[data-edge='r'] .wcat__say {
+  left: auto;
+  right: 0;
+  translate: 0 0;
+}
+.wcat[data-edge='r'] .wcat__say::after {
+  left: auto;
+  right: 26%;
+}
+.wcat[data-edge='l'] .wcat__say {
+  left: 0;
+  translate: 0 0;
+}
+.wcat[data-edge='l'] .wcat__say::after {
+  left: 26%;
+}
+.wcat__say.is-sticky {
+  animation:
+    wcat-say 0.25s steps(3) both,
+    wcat-wiggle 0.5s steps(2) 0.25s infinite;
+}
+.wcat[data-mode='held'] .wcat__say {
+  bottom: calc(100% + 6px);
+}
+@keyframes wcat-say {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes wcat-wiggle {
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@media (max-width: 1079px) {
+  .wcat__say {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wcat__z i,
+  .wcat__say,
+  .wcat__say.is-sticky {
+    animation: none;
+  }
+  .wcat__z i:last-child {
+    opacity: 1;
+  }
+}
+.wcat[data-mode='ouch'] .wcat__say {
+  bottom: 42%;
+}
+
+/* standing on an icon / the card / a frame */
+.wcat[data-perch='1'] .wcat__shadow {
+  opacity: 0;
+}
+.wcat[data-perch='1']:not([data-mode='held']):not([data-mode='thrown']) .wcat__sprite {
+  transform-origin: 50% 97%;
+}
+/* near the top of the screen: talk from the side instead of above */
+.wcat[data-high='1'] .wcat__say,
+.wcat[data-high='1'][data-edge='l'] .wcat__say {
+  left: 88%;
+  right: auto;
+  bottom: auto;
+  top: 34%;
+  translate: 0 0;
+}
+.wcat[data-high='1'][data-edge='r'] .wcat__say {
+  left: auto;
+  right: 88%;
+}
+.wcat[data-high='1'] .wcat__say::after {
+  display: none;
+}
+
+/* hearts while she purrs, crumbs while she eats */
+.wcat__fx {
+  position: absolute;
+  font-style: normal;
+  font-family: var(--f-os);
+  font-size: 17px;
+  line-height: 1;
+  color: #ff8fc8;
+  text-shadow:
+    1px 0 0 #3d2196,
+    -1px 0 0 #3d2196,
+    0 1px 0 #3d2196,
+    0 -1px 0 #3d2196;
+  pointer-events: none;
+  animation: wcat-fx 1.2s steps(8) forwards;
+}
+.wcat__fx--crumb {
+  font-size: 22px;
+  color: #ffe9b8;
+  text-shadow: none;
+  animation: wcat-crumb 0.7s steps(5) forwards;
+}
+@keyframes wcat-fx {
+  to {
+    opacity: 0;
+    translate: var(--dx, 0) -54px;
+  }
+}
+@keyframes wcat-crumb {
+  to {
+    opacity: 0;
+    translate: var(--dx, 0) 12px;
+  }
+}
+
+/* the fish treat */
+.wcat-treat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: url(/images/cat/pixelcat.png) no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transform-origin: 53% 95%;
+  will-change: transform;
+}
+.wcat-treat[hidden] {
+  display: none;
+}
+.wcat-treat[data-bites='1'] {
+  scale: 0.75;
+}
+.wcat-treat[data-bites='2'] {
+  scale: 0.45;
+}
+.wcat[data-mode='eat'] .wcat__hit,
+.wcat[data-mode='stretch'] .wcat__hit {
+  top: 14%;
+  left: 4%;
+  right: 4%;
+}
+
+/* taskbar button that drops a treat */
+.tb__treat {
+  flex: none;
+  width: 34px;
+  height: 26px;
+  margin-right: 6px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--os-ink, #4932c9);
+  background: #fff;
+  cursor: pointer;
+}
+.tb__treat span {
+  width: 30px;
+  height: 12px;
+  background: url(/images/cat/pixelcat.png) no-repeat;
+  background-size: 1872px 60px; /* 26 frames × 48px, at 1.5× */
+  background-position: -1824px -46.5px; /* frame 25, from x 16 / y 31 */
+  image-rendering: pixelated;
+}
+.tb__treat:hover span,
+.tb__treat:focus-visible span {
+  animation: tb-fish 0.4s steps(2) infinite;
+}
+.tb__treat:active {
+  translate: 1px 1px;
+}
+@keyframes tb-fish {
+  50% {
+    translate: 0 -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wcat__fx {
+    display: none;
+  }
+}

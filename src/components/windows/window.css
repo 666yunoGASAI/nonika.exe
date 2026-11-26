@@ -1,0 +1,178 @@
+/* NSO-style desktop windows: flat indigo outline, pale lavender title bar,
+ * square buttons, hard offset shadow. Shared by every window on the site. */
+.win {
+  --edge: var(--os-ink);
+  --bar: var(--os-bar);
+  --body: var(--os-body);
+  background: var(--bar);
+  border: 2px solid var(--edge);
+  border-radius: 0;
+  box-shadow: var(--os-shadow);
+  outline: none;
+  font-family: var(--f-body);
+}
+.win--pink {
+  --bar: #f6e3f6;
+}
+.win--blue {
+  --bar: #e3ecfb;
+}
+.win--mint {
+  --edge: #57b9c4;
+  --bar: #dff6f6;
+}
+
+.win--float {
+  position: absolute;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: win-pop 0.28s steps(4, end);
+}
+.win--float:focus-within,
+.win--float.is-drag {
+  transform: rotate(0deg);
+}
+.win--float.is-drag {
+  box-shadow: 8px 8px 0 rgba(80, 20, 255, 0.25);
+  transition: none;
+}
+
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 5px 4px 6px;
+  background: var(--bar);
+  border-bottom: 2px solid var(--edge);
+  font-family: var(--f-os);
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--os-ink);
+  user-select: none;
+  cursor: default;
+}
+.win--float .win__bar {
+  cursor: grab;
+}
+.win.is-drag .win__bar {
+  cursor: grabbing;
+}
+.win__icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  background: var(--edge);
+  display: grid;
+  place-items: center;
+  color: var(--bar);
+  font-size: 0;
+}
+.win__icon > * {
+  display: none;
+}
+.win__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.win__btns {
+  display: flex;
+  gap: 3px;
+}
+.win__btn {
+  width: 19px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-os);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--edge);
+  border: 1.5px solid var(--edge);
+  border-radius: 0;
+  background: transparent;
+}
+.win__btn:hover {
+  background: var(--edge);
+  color: #fff;
+}
+.win__btn:active {
+  transform: translate(1px, 1px);
+}
+
+.win__body {
+  margin: 4px;
+  background: var(--body);
+  border: 2px solid var(--edge);
+  padding: 12px;
+  max-height: min(70vh, 460px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--os-ink-soft) var(--os-bar);
+}
+.win__foot {
+  display: flex;
+  gap: 2px;
+  margin: 0 4px 4px;
+  height: 7px;
+}
+.win__foot::before {
+  content: '';
+  width: 26px;
+  border: 1.5px solid var(--edge);
+}
+.win__foot::after {
+  content: '';
+  width: 18px;
+  background: radial-gradient(circle, var(--edge) 1.3px, transparent 1.6px) 0 50% / 6px 6px repeat-x;
+}
+
+/* mobile sheet */
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(73, 50, 201, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade 0.2s ease;
+}
+.win--sheet {
+  width: min(560px, 100%);
+  border-bottom: 0;
+  animation: sheet-up 0.25s steps(5, end);
+}
+.win--sheet .win__bar {
+  padding: 8px 8px 8px 10px;
+  font-size: 17px;
+}
+.win--sheet .win__btn {
+  width: 30px;
+  height: 28px;
+  font-size: 18px;
+}
+.win--sheet .win__body {
+  max-height: 72vh;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+}
+
+@keyframes win-pop {
+  from {
+    opacity: 0;
+    transform: rotate(var(--tilt, 0deg)) scale(0.9);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

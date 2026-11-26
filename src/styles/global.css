@@ -1,0 +1,127 @@
+:root {
+  /* outer world */
+  --plum-950: #12041c;
+  --plum-900: #1e0830;
+  --plum-800: #2e0f47;
+  --plum-700: #46196a;
+  --plum-600: #5f2687;
+  --plum-btn: #8e3f86;
+  --plum-btn-hi: #a5519c;
+
+  /* soft panels */
+  --pink-50: #fdf1f8;
+  --pink-100: #fbe3f1;
+  --pink-200: #f6cfe6;
+  --pink-300: #eeb2d6;
+  --pink-500: #d86fae;
+  --lav-50: #f6f1fd;
+  --lav-100: #ece4fb;
+  --lav-200: #d9ccf5;
+  --lav-300: #b9a6e8;
+  --lav-500: #8a72c9;
+  --blue-100: #dde9f7;
+  --blue-200: #c3d6ee;
+  --blue-400: #8aa6cf;
+  --blue-600: #4f6f9f;
+
+  --ink: #1d1224;
+  --ink-soft: #4b3f55;
+  --ink-mute: #76698a;
+  --lace: #120b16;
+  --white: #fffbfe;
+
+  --chrome: linear-gradient(135deg, #f8f7fb 0%, #b9b5c4 22%, #fdfcff 40%, #8e8a9c 62%, #e9e7ef 80%, #a8a4b6 100%);
+
+  --f-body: 'M PLUS Rounded 1c', ui-rounded, system-ui, 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', Meiryo, sans-serif;
+  --f-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --f-os: 'DotGothic16', 'MS UI Gothic', 'Pixelify Sans', monospace;
+
+  /* NSO-style desktop OS */
+  --os-ink: #4932c9;
+  --os-ink-soft: #7a68d8;
+  --os-bar: #ece4fb;
+  --os-body: #fcf4fc;
+  --os-pink: #f8dcf1;
+  --os-mint: #8fdcdc;
+  --os-shadow: 4px 4px 0 rgba(80, 20, 255, 0.2);
+  --f-goth: 'Pirata One', serif;
+  --f-fraktur: 'Pirata One', serif;
+  --f-pixgoth: 'Jacquard 24', 'Pirata One', serif;
+
+  --r-lg: 18px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --shadow-soft: 0 10px 30px -12px rgba(18, 4, 28, 0.55);
+  --shadow-win: 0 2px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -16px rgba(10, 2, 18, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--plum-950);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--pink-300);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* chrome (silver) border helper: put on a wrapper with padding */
+.chrome {
+  background: var(--chrome);
+  padding: 2px;
+  border-radius: var(--r-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,242 @@
+/* ── global taskbar ── */
+.taskbar.gbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  margin: 0;
+  height: 40px;
+  font-family: var(--f-os);
+  color: var(--os-ink);
+  box-shadow: 0 -4px 14px rgba(20, 0, 40, 0.25);
+}
+.page {
+  padding-bottom: 40px;
+}
+
+/* ── ranked.exe app window ── */
+.rapp {
+  position: fixed;
+  inset: 12px 12px 52px;
+  z-index: 80;
+  display: flex;
+  transition:
+    transform 0.32s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.28s ease,
+    visibility 0s linear 0s;
+  animation: rapp-open 0.35s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+@keyframes rapp-open {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+}
+.rapp.is-min {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(60%) scale(0.3);
+  transition:
+    transform 0.32s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.28s ease,
+    visibility 0s linear 0.32s;
+}
+.rapp__win {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    8px 8px 0 rgba(80, 20, 255, 0.25),
+    0 30px 80px -20px rgba(10, 0, 30, 0.8);
+}
+.rapp__win > .win__bar {
+  font-size: 16px;
+}
+.rapp__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 4px;
+  border: 2px solid var(--os-ink);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--os-ink-soft) var(--os-bar);
+}
+.rapp .desk {
+  margin: 0;
+  min-height: 100%;
+}
+.rapp .desk::before {
+  display: none;
+}
+.rapp .desk__screen {
+  min-height: 100%;
+  grid-template-rows: 1fr auto;
+  border-top: 0;
+  padding-bottom: 16px;
+}
+.rapp .desk__wall {
+  inset: 0;
+}
+.rapp .desk__wallin {
+  height: calc(100vh - 120px);
+}
+.rapp .ddecor {
+  inset: 0;
+}
+.desk__deskbtn.hdesk-btn {
+  grid-column: 1 / -1;
+  justify-self: end;
+  position: sticky;
+  right: auto;
+  bottom: 10px;
+  margin-top: 6px;
+}
+
+/* ── CLICK MEEEEE button ── */
+.clickme-wrap {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 20px;
+}
+.clickme {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 26px 10px;
+  border: 3px solid var(--os-ink);
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #ffc8e8, #ff9fd6);
+  color: #fff;
+  font-family: var(--f-os);
+  box-shadow:
+    6px 6px 0 var(--os-ink),
+    0 0 40px rgba(255, 140, 210, 0.55);
+  cursor: pointer;
+  animation: clickme-bob 1.6s ease-in-out infinite;
+  transition: transform 0.1s;
+}
+.clickme::before,
+.clickme::after {
+  content: '✦';
+  position: absolute;
+  top: -16px;
+  font-size: 18px;
+  color: #ffe15c;
+  text-shadow: 2px 2px 0 var(--os-ink);
+  animation: twinkle 1.4s steps(2) infinite;
+}
+.clickme::before {
+  left: -14px;
+}
+.clickme::after {
+  right: -14px;
+  content: '♡';
+  color: #fff;
+  animation-delay: 0.7s;
+}
+.clickme:hover {
+  animation-play-state: paused;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #ffd8ef, #ffb3dc);
+}
+.clickme:active {
+  transform: translate(4px, 4px);
+  box-shadow:
+    2px 2px 0 var(--os-ink),
+    0 0 40px rgba(255, 140, 210, 0.55);
+}
+.clickme__txt {
+  display: flex;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 var(--os-ink);
+}
+.clickme__txt span {
+  display: inline-block;
+  animation: clickme-wave 1.2s steps(3, end) infinite;
+}
+.clickme__sub {
+  font-size: 13px;
+  color: var(--os-ink);
+}
+@keyframes clickme-bob {
+  50% {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+}
+@keyframes clickme-wave {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-6px);
+  }
+}
+.stage .clickme-wrap {
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.5, 0, 0.75, 0),
+    visibility 0s linear 0s;
+}
+.stage.is-desk .clickme-wrap {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(80px) scale(0.6);
+}
+.p-cta {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1079px) {
+  .rapp {
+    inset: 0 0 40px;
+  }
+  .rapp .desk__wallin {
+    height: calc(100vh - 90px);
+  }
+  .taskbar.gbar .tb__task {
+    flex: none;
+  }
+}
+@media (max-width: 640px) {
+  .taskbar.gbar .tb__word {
+    display: none;
+  }
+  .clickme {
+    padding: 10px 16px 8px;
+  }
+}
+
+/* on wide screens the button sits in the open space right of the card */
+@media (min-width: 1200px) {
+  .clickme-wrap {
+    position: absolute;
+    left: min(calc(50% + 300px), calc(100% - 400px));
+    top: 640px;
+    margin: 0;
+  }
+}
+@media (min-width: 1200px) and (max-height: 760px) {
+  .clickme-wrap {
+    top: 560px;
+  }
+}
